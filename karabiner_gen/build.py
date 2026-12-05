@@ -35,6 +35,22 @@ class Builder:
         self.term = getattr(cfg, "TAPPING_TERM_MS", 150)
         self.thumbs = list(getattr(cfg, "LAYER_KEYS", []))
         self.hrm = dict(getattr(cfg, "HOME_ROW_MODS", {}))
+        # 物理キー -> 論理キー。Simple Modifications を使わずに配列を変える場合に使う
+        self.physical = dict(getattr(cfg, "PHYSICAL_KEYS", {}))
+        self._inverse = {}
+        for phys, logical in self.physical.items():
+            self._inverse.setdefault(logical, phys)
+
+    def phys(self, key):
+        """設定に書いた論理キーを、実際に押される物理キーに変換する。"""
+        if key in self._inverse:
+            return self._inverse[key]
+        if key in self.physical:
+            raise ValueError("論理キー %r を出す物理キーがありません (PHYSICAL_KEYS を確認)" % key)
+        return key
+
+    def _f(self, key, optional=("any",)):
+        return _from(self.phys(key), optional)
 
     # ---- 部品 -------------------------------------------------------------
     def _params(self, ms):
@@ -55,7 +71,7 @@ class Builder:
 
     def tap_hold(self, key, tap, hold, ms, conditions=None, optional=("any",)):
         """タップで tap、長押しで hold (Home Row Mods の基本形)。"""
-        m = {"type": "basic", "from": _from(key, optional)}
+        m = {"type": "basic", "from": self._f(key, optional)}
         if conditions:
             m["conditions"] = conditions
         m["parameters"] = self._params(ms)
@@ -65,7 +81,7 @@ class Builder:
         return m
 
     def simple(self, key, to, conditions=None, optional=("any",)):
-        m = {"type": "basic", "from": _from(key, optional), "to": [to]}
+        m = {"type": "basic", "from": self._f(key, optional), "to": [to]}
         if conditions:
             m["conditions"] = conditions
         return m
@@ -76,7 +92,7 @@ class Builder:
         for keys, to in getattr(self.cfg, "COMBOS", []):
             out.append({
                 "type": "basic",
-                "from": {"simultaneous": [{"key_code": k} for k in keys],
+                "from": {"simultaneous": [{"key_code": self.phys(k)} for k in keys],
                          "modifiers": {"optional": ["any"]}},
                 "to": [event(to)],
             })
@@ -95,14 +111,14 @@ class Builder:
         # 1) タップ直後にもう一度押した → タップ出力 (長押しでリピート)
         out.append({
             "type": "basic",
-            "from": _from(t["key"], optional=None),
+            "from": self._f(t["key"], optional=None),
             "conditions": [_var(self.delayed_var(t), 1)],
             "to": [_set(self.delayed_var(t), 0), tap],
         })
         # 2) 通常の押下 → ホールド中はレイヤー、単独ならタップ出力
         out.append({
             "type": "basic",
-            "from": _from(t["key"]),
+            "from": self._f(t["key"]),
             "conditions": [_var(self.delayed_var(t), 0)] + [_var(self.hold_var(self.thumbs[j]), 0) for j in others],
             "to": [_set(self.delayed_var(t), 1), _set(self.hold_var(t), 1)],
             "to_if_alone": [tap],
@@ -117,7 +133,7 @@ class Builder:
             o = self.thumbs[j]
             out.append({
                 "type": "basic",
-                "from": _from(o["key"]),
+                "from": self._f(o["key"]),
                 "conditions": self.layer_conditions({i}),
                 "to": [_set(self.hold_var(o), 1)],
                 "to_if_alone": [event(o["tap"])],
@@ -145,7 +161,7 @@ class Builder:
         """タップで元のキー、押しっぱなしで修飾キー (タイマーなし)。"""
         out = []
         for key, mod in getattr(self.cfg, "MOD_TAP_KEYS", {}).items():
-            out.append({"type": "basic", "from": _from(key), "to": [event(mod)],
+            out.append({"type": "basic", "from": self._f(key), "to": [event(mod)],
                         "to_if_alone": [{"key_code": key}]})
         return out
 
@@ -170,6 +186,10 @@ class Builder:
         add("Layers: 親指キーのタップ/ホールドとレイヤー", layers)
         add("Home Row Mods", self.home_row_mods())
         add("Mod-Tap: タップで元のキー、ホールドで修飾キー", self.mod_taps())
+        add("Remap: 物理キーの入れ替え", [
+            {"type": "basic", "from": _from(phys), "to": [event(logical)]}
+            for phys, logical in self.physical.items()
+        ])
         return rules
 
     def profile_parameters(self):

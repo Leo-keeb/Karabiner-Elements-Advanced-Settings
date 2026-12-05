@@ -14,6 +14,8 @@ def _show(value):
     if isinstance(value, dict):
         return "`" + ",".join("%s" % v for v in value.values()) + "`"
     s = str(value).replace("media:", "").replace("|", "\\|")
+    if s == "`":
+        return "&#96;"
     return s if len(s) <= 2 else "`%s`" % s
 
 

@@ -37,7 +37,14 @@ def load_config(path):
 
 def export(cfg, out):
     b = Builder(cfg)
-    data = {"title": getattr(cfg, "TITLE", "Karabiner settings"), "rules": b.rules()}
+    # インポート時に順番が崩れないよう、1つのルールにまとめる
+    rules = b.rules()
+    merged = {
+        "description": getattr(cfg, "TITLE", "Karabiner settings") + " / " + ", ".join(
+            r["description"].split(":")[0].split(" (")[0] for r in rules),
+        "manipulators": [m for r in rules for m in r["manipulators"]],
+    }
+    data = {"title": getattr(cfg, "TITLE", "Karabiner settings"), "rules": [merged]}
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
@@ -50,9 +57,13 @@ def apply(cfg, target, profile_name):
     with open(target, encoding="utf-8") as f:
         data = json.load(f)
     profiles = [p for p in data["profiles"] if p["name"] == profile_name]
-    if not profiles:
-        sys.exit("profile not found: %s (%s)" % (profile_name, ", ".join(p["name"] for p in data["profiles"])))
-    profile = profiles[0]
+    if profiles:
+        profile = profiles[0]
+    else:
+        # 無ければ新しいプロファイルを作る (選択はしない)
+        profile = {"name": profile_name, "virtual_hid_keyboard": {"keyboard_type_v2": "ansi"}}
+        data["profiles"].append(profile)
+        print("created profile '%s'" % profile_name)
 
     b = Builder(cfg)
     cm = profile.setdefault("complex_modifications", {})
@@ -66,10 +77,11 @@ def apply(cfg, target, profile_name):
         entry = existing[0] if existing else {"identifiers": ident}
         if not existing:
             profile["devices"].append(entry)
+        # (from, to) の組。"a" のような文字列は key_code、dict はそのまま使う
         entry["simple_modifications"] = [
             {"from": {"key_code": k} if isinstance(k, str) else k,
-             "to": [v] if isinstance(v, dict) else [{"key_code": v}]}
-            for k, v in dev["simple_modifications"].items()
+             "to": [{"key_code": v} if isinstance(v, str) else v]}
+            for k, v in dev["simple_modifications"]
         ]
 
     backup_dir = os.path.join(os.path.dirname(target), "automatic_backups")
