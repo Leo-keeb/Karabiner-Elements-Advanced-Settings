@@ -3,7 +3,7 @@
 MacBook の内蔵キーボード（JIS配列）を、**34キーの左右分割キーボード**のように使うための Karabiner-Elements 設定です。
 
 - 右手を2列右にずらして、両手の間隔を広げる
-- 親指キーのタップ/長押しで Space・Backspace と記号・数字・ファンクションのレイヤーを切り替える
+- 親指キーのタップ/長押しで Space・Backspace・Return・Tab と記号・数字・ファンクションのレイヤーを切り替える
 - ホームポジションのキーを長押しすると修飾キーになる（Home Row Mods）
 - 同時押しで英数/かなを切り替える（Combo）
 - トラックパッドの右半分に指を置いている間は、キーでクリックやスクロールができる
@@ -21,30 +21,39 @@ Simple Modifications の事前設定は不要です（配列の入れ替えも�
 
 ## 配列
 
+![34キー配列](docs/layout.png)
+
+青が数字レイヤー（英数を長押し）、赤が記号レイヤー（右⌘を長押し）、灰色の記号は長押ししたときの修飾キーです。図の元データは [`docs/layout.kle.txt`](docs/layout.kle.txt) にあり、[Keyboard Layout Editor](http://www.keyboard-layout-editor.com/) の Raw data に貼り付けると編集できます。
+
+MacBook の物理キーとの対応は次のとおりです。
+
 ```
-          左手 15キー           (使わない列)     右手 15キー
-物理      Q W E R T              Y U           I O P @ [
-          A S D F G              H J           K L ; : ]
-          Z X C V B              N M           , . / ろ 右Shift
+物理      Q W E R T   (Y U)   I O P @ [
+          A S D F G   (H J)   K L ; : ]
+          Z X C V B   (N M)   , . / ろ 右Shift
 ↓
-論理      Q W E R T                            Y U I O P
-          A S D F G                            H J K L -
-          Z X C V B                            N M , . /
-
-親指      英数: タップ Space / 長押し 記号レイヤー
-          右⌘: タップ Backspace / 長押し 数字レイヤー
-          両方長押し: ファンクションレイヤー
+論理      Q W E R T           Y U I O P
+          A S D F G           H J K L -
+          Z X C V B           N M , . /
 ```
 
-- 親指キーは「タップしてすぐ長押し」で、タップ側のキー（Space / Backspace）を連続入力できます。
-- Tab と Return は、タップで元のキー、押しながら他のキーで ⌘ になります。
+| 物理キー | タップ | 長押し |
+|---|---|---|
+| 英数 | Backspace | 数字レイヤー |
+| スペース | Return | ⌘ |
+| かな | Tab | ⌘ |
+| 右⌘ | Space | 記号レイヤー |
+
+- 英数と右⌘を両方長押しすると、ファンクション・メディアキーのレイヤーになります。
+- 英数・右⌘は「タップしてすぐ長押し」で、Backspace / Space を連続入力できます。
 - 同時押し: `S + D` で英数、`K + L` でかな。
+- ( ) の列（Y U / H J / N M）は使いません。
 
 ## レイヤー
 
 表は論理キーの位置です。下段の小さい文字は、長押ししたときの修飾キーです（レイヤー中も有効）。
 
-#### symbol（英数 長押し）
+#### symbol（右⌘ 長押し）
 
 |   |   |   |   |   |   |   |   |   |   |   |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -52,7 +61,7 @@ Simple Modifications の事前設定は不要です（配列の入れ替えも�
 | @ | '<br><sub>option</sub> | $<br><sub>control</sub> | `page_down`<br><sub>shift</sub> | &#96; |  | # | `left_arrow`<br><sub>shift</sub> | `down_arrow`<br><sub>control</sub> | `right_arrow`<br><sub>option</sub> | _ |
 | `escape` | · | ^ | \| | \ |  | & | `rewind` | `play_or_pause` | `fast_forward` | · |
 
-#### number（右⌘ 長押し）
+#### number（英数 長押し）
 
 |   |   |   |   |   |   |   |   |   |   |   |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -60,13 +69,14 @@ Simple Modifications の事前設定は不要です（配列の入れ替えも�
 | 1 | 2<br><sub>option</sub> | 3<br><sub>control</sub> | 4<br><sub>shift</sub> | 5 |  | * | +<br><sub>shift</sub> | [<br><sub>control</sub> | ]<br><sub>option</sub> | : |
 | · | · | · | · | = |  | , | . | { | } | · |
 
-#### function（英数 + 右⌘ 長押し）
+#### function（右⌘ + 英数 長押し）
 
 |   |   |   |   |   |   |   |   |   |   |   |
 |---|---|---|---|---|---|---|---|---|---|---|
 | f6 | f7 | f8 | f9 | `f10` |  | `display_brightness_decrement` | `display_brightness_increment` | `mute` | `volume_decrement` | `volume_increment` |
 | f1 | f2<br><sub>option</sub> | f3<br><sub>control</sub> | f4<br><sub>shift</sub> | f5 |  | · | · | · | · | · |
 | · | · | · | · | · |  | · | · | · | · | · |
+
 
 ## 微調整する
 

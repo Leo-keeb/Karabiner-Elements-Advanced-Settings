@@ -158,11 +158,16 @@ class Builder:
                 for k, mod in self.hrm.items()]
 
     def mod_taps(self):
-        """タップで元のキー、押しっぱなしで修飾キー (タイマーなし)。"""
+        """タップで元のキー (または指定したキー)、押しっぱなしで修飾キー (タイマーなし)。
+
+        MOD_TAP_KEYS = {"tab": "left_command"}                         # タップで tab
+        MOD_TAP_KEYS = {"spacebar": ("left_command", "return_or_enter")}  # タップで Return
+        """
         out = []
-        for key, mod in getattr(self.cfg, "MOD_TAP_KEYS", {}).items():
-            out.append({"type": "basic", "from": self._f(key), "to": [event(mod)],
-                        "to_if_alone": [{"key_code": key}]})
+        for key, value in getattr(self.cfg, "MOD_TAP_KEYS", {}).items():
+            hold, tap = value if isinstance(value, (tuple, list)) else (value, key)
+            out.append({"type": "basic", "from": self._f(key), "to": [event(hold)],
+                        "to_if_alone": [event(tap)]})
         return out
 
     def rules(self):

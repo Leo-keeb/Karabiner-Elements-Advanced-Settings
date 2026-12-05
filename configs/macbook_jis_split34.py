@@ -4,7 +4,8 @@
     Q W E R T              Y U           I O P @ [      ->  Y U I O P
     A S D F G              H J           K L ; : ]      ->  H J K L -
     Z X C V B              N M           , . / ろ 右Shift ->  N M , . /
-    親指: 英数 (Space / 記号レイヤー)    右⌘ (Backspace / 数字レイヤー)
+    親指: 英数        スペース        かな      右⌘
+          BS/数字    Return/⌘長押し   Tab/⌘長押し  Space/記号
 
 右手を2列右にずらすことで、両手の間隔が広がり、分割キーボードに近い姿勢で打てます。
 数値はすべてこのファイルで調整できます。変更したら build.py で再生成してください。
@@ -44,8 +45,8 @@ TRACKPAD_KEYS = {
 
 # ---- 親指キー: タップで tap、長押しで layer ---------------------------------------
 LAYER_KEYS = [
-    {"key": "japanese_eisuu", "label": "英数", "tap": "spacebar", "layer": "symbol"},
-    {"key": "right_command", "label": "右⌘", "tap": "delete_or_backspace", "layer": "number"},
+    {"key": "right_command", "label": "右⌘", "tap": "spacebar", "layer": "symbol"},
+    {"key": "japanese_eisuu", "label": "英数", "tap": "delete_or_backspace", "layer": "number"},
 ]
 # 両方の親指キーを長押ししたときのレイヤー
 TRI_LAYER = "function"
@@ -88,4 +89,8 @@ HOME_ROW_MODS = {
 HOME_ROW_MODS_TERM_MS = {}
 
 # ---- タップで元のキー、押しっぱなしで修飾キー ---------------------------------------
-MOD_TAP_KEYS = {"tab": "left_command", "return_or_enter": "left_command"}
+# (長押し, タップ) の組。値を "left_command" だけにするとタップで元のキー
+MOD_TAP_KEYS = {
+    "spacebar": ("left_command", "return_or_enter"),   # スペースキー: タップで Return
+    "japanese_kana": ("left_command", "tab"),          # かな: タップで Tab
+}
