@@ -23,7 +23,14 @@ Simple Modifications の事前設定は不要です（配列の入れ替えも�
 
 ![34キー配列](docs/layout.png)
 
-青が数字レイヤー（英数を長押し）、赤が記号レイヤー（右⌘を長押し）、灰色の記号は長押ししたときの修飾キーです。図の元データは [`docs/layout.kle.txt`](docs/layout.kle.txt) にあり、[Keyboard Layout Editor](http://www.keyboard-layout-editor.com/) の Raw data に貼り付けると編集できます。
+- 左下の青：数字レイヤー（英数を長押し）
+- 右下の赤：記号レイヤー（右⌘を長押し）
+- 右上の緑：ファンクションレイヤー（英数と右⌘を両方長押し）
+- 下の灰色：長押ししたときの修飾キー
+
+数字は左手にテンキーの並び（W E R / S D F / X C V = 7 8 9 / 4 5 6 / 1 2 3）で、F1〜F9も同じ位置です。記号や計算記号は頭文字で覚えられるように置いています（@=A、?=Q、!=E、'=S、"=W、$=D、#=H、&=N、%=P、|=V、\=B、~=T、`=G、^=C、/=Q (Quotient)、*=T (Times)、+=A (Add)、0=Z (Zero)）。
+
+図の元データ [`docs/layout.kle.txt`](docs/layout.kle.txt) は `python3 build.py configs/macbook_jis_split34.py --kle` で設定から作れます。[Keyboard Layout Editor](http://www.keyboard-layout-editor.com/) の Raw data に貼り付けると表示・編集できます。
 
 MacBook の物理キーとの対応は次のとおりです。
 
@@ -65,17 +72,17 @@ MacBook の物理キーとの対応は次のとおりです。
 
 |   |   |   |   |   |   |   |   |   |   |   |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 6 | 7 | 8 | 9 | 0 |  | / | - | ( | ) | ; |
-| 1 | 2<br><sub>option</sub> | 3<br><sub>control</sub> | 4<br><sub>shift</sub> | 5 |  | * | +<br><sub>shift</sub> | [<br><sub>control</sub> | ]<br><sub>option</sub> | : |
-| · | · | · | · | = |  | , | . | { | } | · |
+| / | 7 | 8 | 9 | * |  | · | · | ( | ) | ; |
+| + | 4<br><sub>option</sub> | 5<br><sub>control</sub> | 6<br><sub>shift</sub> | - |  | · | · | [<br><sub>control</sub> | ]<br><sub>option</sub> | : |
+| 0 | 1 | 2 | 3 | = |  | , | . | { | } | · |
 
 #### function（右⌘ + 英数 長押し）
 
 |   |   |   |   |   |   |   |   |   |   |   |
 |---|---|---|---|---|---|---|---|---|---|---|
-| f6 | f7 | f8 | f9 | `f10` |  | `display_brightness_decrement` | `display_brightness_increment` | `mute` | `volume_decrement` | `volume_increment` |
-| f1 | f2<br><sub>option</sub> | f3<br><sub>control</sub> | f4<br><sub>shift</sub> | f5 |  | · | · | · | · | · |
-| · | · | · | · | · |  | · | · | · | · | · |
+| · | f7 | f8 | f9 | · |  | `display_brightness_decrement` | `display_brightness_increment` | `mute` | `volume_decrement` | `volume_increment` |
+| · | f4<br><sub>option</sub> | f5<br><sub>control</sub> | f6<br><sub>shift</sub> | `f11` |  | · | · | · | · | · |
+| `f10` | f1 | f2 | f3 | `f12` |  | · | · | · | · | · |
 
 
 ## 微調整する

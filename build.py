@@ -8,6 +8,9 @@
   # karabiner.json の指定プロファイルに直接反映する (反映前にバックアップを作成)
   python3 build.py my_config.py --apply ~/.config/karabiner/karabiner.json --profile Split3x6
 
+  # 配列図 (Keyboard Layout Editor の Raw data) を表示する
+  python3 build.py configs/macbook_jis_split34.py --kle
+
   # レイヤー表 (Markdown) を表示する
   python3 build.py configs/macbook_split34.py --layers-md
 """
@@ -21,7 +24,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from karabiner_gen.build import Builder  # noqa: E402
-from karabiner_gen.docs import layers_markdown  # noqa: E402
+from karabiner_gen.docs import kle, layers_markdown  # noqa: E402
 
 
 def load_config(path):
@@ -107,6 +110,7 @@ def main():
     ap.add_argument("--apply", metavar="KARABINER_JSON")
     ap.add_argument("--profile", default=None)
     ap.add_argument("--layers-md", action="store_true")
+    ap.add_argument("--kle", action="store_true", help="Keyboard Layout Editor の Raw data を表示する")
     a = ap.parse_args()
     cfg = load_config(a.config)
     if a.export:
@@ -115,7 +119,9 @@ def main():
         apply(cfg, a.apply, a.profile or getattr(cfg, "PROFILE", "Default profile"))
     if a.layers_md:
         print(layers_markdown(cfg))
-    if not (a.export or a.apply or a.layers_md):
+    if a.kle:
+        print(kle(cfg))
+    if not (a.export or a.apply or a.layers_md or a.kle):
         ap.print_help()
 
 
