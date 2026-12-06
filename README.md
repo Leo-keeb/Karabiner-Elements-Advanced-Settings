@@ -1,106 +1,142 @@
-# Karabiner-Elements-Advanced-Settings
+# Karabiner-Elements Advanced Settings
 
-このリポジトリにはKarabiner-ElementsのJSONファイルが４つ含まれています。現在私が設定しているファイルと３つのテンプレートファイルになります。以下は各ファイルの説明です。
+MacBook の内蔵キーボード（JIS配列）を、**34キーの左右分割キーボード**のように使うための Karabiner-Elements 設定です。
 
-## ファイル一覧
+- 右手を2列右にずらして、両手の間隔を広げる
+- 親指キーのタップ/長押しで Space・Backspace・Return・Tab と記号・数字・ファンクションのレイヤーを切り替える
+- ホームポジションのキーを長押しすると修飾キーになる（Home Row Mods）
+- 同時押しで英数/かなを切り替える（Combo）
+- トラックパッドの右半分に指を置いている間は、キーでクリックやスクロールができる
 
-### 1. [MyAdvancedSetup_byLeo.json]
-#### 概要:
-このファイルは、現在私のMacbookで設定しているコードです。その他の３つのテンプレートファイルの機能を統合した複雑なものになります。
-- **注意事項:** あらかじめ複数のキーをSimple Modificationsで変更しておく必要があるので、ただインポートしただけでは狙い通りに動かないかもしれません。
+設定はすべて Python の設定ファイル 1つにまとまっていて、タイミングやレイヤーの中身を書き換えてから再生成するだけで微調整できます。
 
-#### 具体的な機能:
-準備中
+## すぐ試す（インポート）
 
----
+1. [`dist/macbook_jis_split34.json`](dist/macbook_jis_split34.json) を `~/.config/karabiner/assets/complex_modifications/` に置く
+2. Karabiner-Elements の **Complex Modifications → Add predefined rule** から有効にする
 
-### 2. [Template-HomeRowMods_byLeo.json]
-#### 概要:
-このファイルはHome Row Modsを実装するコードです。
-ホームローにあるキー（a, s, d, f, j, k, l, -）を単独で押した場合には通常の文字を入力し、長押しした場合には修飾キー（Shift, Option, Control, Command）に変換します。これにより、通常のキー操作と修飾キーの操作を同時に簡単に行えるようにします。
+記号は US 配列として出力するので、Karabiner-Elements の **Virtual Keyboard → Keyboard type を ANSI** にしてください（`--apply` で新しく作ったプロファイルは ANSI になります）。
 
-#### 具体的な機能:
-1. **`a`キー**:
-   - 単独押し: 通常の`a`キーとして動作します。
-   - 長押し: `Left Command`（左コマンド）キーとして動作します。
-   - タイムアウトとしきい値は150msに設定されており、長押しが150ms以上続くとコマンドキーに変わります。
+Simple Modifications の事前設定は不要です（配列の入れ替えもこのルールに含まれています）。新しいプロファイルを作ってから試すと、元の設定に簡単に戻せます。
 
-2. **`s`キー**:
-   - 単独押し: 通常の`s`キーとして動作します。
-   - 長押し: `Left Option`（左オプション）キーとして動作します。
-   - 同様に、150msのタイムアウトとしきい値が設定されています。
+## 配列
 
-3. **`d`キー**:
-   - 単独押し: 通常の`d`キーとして動作します。
-   - 長押し: `Left Control`（左コントロール）キーとして動作します。
+![34キー配列](docs/layout.png)
 
-4. **`f`キー**:
-   - 単独押し: 通常の`f`キーとして動作します。
-   - 長押し: `Left Shift`（左シフト）キーとして動作します。
+青が数字レイヤー（英数を長押し）、赤が記号レイヤー（右⌘を長押し）、灰色の記号は長押ししたときの修飾キーです。図の元データは [`docs/layout.kle.txt`](docs/layout.kle.txt) にあり、[Keyboard Layout Editor](http://www.keyboard-layout-editor.com/) の Raw data に貼り付けると編集できます。
 
-5. **`j`キー**:
-   - 単独押し: 通常の`j`キーとして動作します。
-   - 長押し: `Right Shift`（右シフト）キーとして動作します。
+MacBook の物理キーとの対応は次のとおりです。
 
-6. **`k`キー**:
-   - 単独押し: 通常の`k`キーとして動作します。
-   - 長押し: `Right Control`（右コントロール）キーとして動作します。
+```
+物理      Q W E R T   (Y U)   I O P @ [
+          A S D F G   (H J)   K L ; : ]
+          Z X C V B   (N M)   , . / ろ 右Shift
+↓
+論理      Q W E R T           Y U I O P
+          A S D F G           H J K L -
+          Z X C V B           N M , . /
+```
 
-7. **`l`キー**:
-   - 単独押し: 通常の`l`キーとして動作します。
-   - 長押し: `Right Option`（右オプション）キーとして動作します。
+| 物理キー | タップ | 長押し |
+|---|---|---|
+| 英数 | Backspace | 数字レイヤー |
+| スペース | Return | ⌘ |
+| かな | Tab | ⌘ |
+| 右⌘ | Space | 記号レイヤー |
 
-8. **`-`（ハイフン）キー**:
-   - 単独押し: 通常の`-`キーとして動作します。
-   - 長押し: `Right Command`（右コマンド）キーとして動作します。
+- 英数と右⌘を両方長押しすると、ファンクション・メディアキーのレイヤーになります。
+- 英数・右⌘は「タップしてすぐ長押し」で、Backspace / Space を連続入力できます。
+- 同時押し: `S + D` で英数、`K + L` でかな。
+- ( ) の列（Y U / H J / N M）は使いません。
 
-#### パラメータ:
-- `basic.to_if_alone_timeout_milliseconds` と `basic.to_if_held_down_threshold_milliseconds` は、150msに設定されており、この時間内にキーが離されないと長押しとみなされ、修飾キーとして動作します。
-- `to_if_alone` は、キーが単独で押された場合に元の文字キーを入力する設定です。
-- `to_if_held_down` は、キーが150ms以上長押しされた場合に修飾キーを発動させるための設定です。
-- `to_delayed_action` は、キーが押されてすぐにキャンセルされた場合（意図しないキーの押し込みを防ぐため）に元の文字を入力するための設定です。
+## レイヤー
 
----
+表は論理キーの位置です。下段の小さい文字は、長押ししたときの修飾キーです（レイヤー中も有効）。
 
-### 3. [Template-TapHold_byLeo.json]
-#### 概要:
-このコードはTapHold機能を実装するための設定です。具体的には、ボタンをタップ（短押し）した場合とホールド（長押し）した場合で異なるアクションを実行する機能を持っています。ホールドではレイヤーを切り替える機能が実装されます。
-この設定は、`button16`と`button17`をベースに、タップ時に通常のバックスペースやEnterキーとして機能し、ホールド時にレイヤー切り替えを行う機能を提供します。また、条件付きで特定のキーが押されたときに他のキーコードにマッピングすることで、特定のレイヤーでの入力を実現しています（レイヤー機能）。さらに、**「・ー」のようにタップ後ホールドした場合、タップ時のコードが連続入力されます。**
-- **注意事項:** あらかじめSimple Modificationsにて任意のキー２つを`button16`と`button17`に変更してください。(`button16`と`button17`以外の`button`でも構いませんが、`button1`や`button2`は通常クリックに割り当てられている点にご注意ください。)
+#### symbol（右⌘ 長押し）
 
-#### 具体的な機能:
-1. **`button16`のタップ**:
-   - **タップ（短押し）**: `delete_or_backspace`キー（バックスペース）として動作します。タップ後ホールドした場合、`delete_or_backspace`キーが連続入力されます。
+|   |   |   |   |   |   |   |   |   |   |   |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ? | " | ! | `page_up` | ~ |  | · | `home` | `up_arrow` | `end` | % |
+| @ | '<br><sub>option</sub> | $<br><sub>control</sub> | `page_down`<br><sub>shift</sub> | &#96; |  | # | `left_arrow`<br><sub>shift</sub> | `down_arrow`<br><sub>control</sub> | `right_arrow`<br><sub>option</sub> | _ |
+| `escape` | · | ^ | \| | \ |  | & | `rewind` | `play_or_pause` | `fast_forward` | · |
 
-2. **`button17`のタップ**:
-   - **タップ（短押し）**: `return_or_enter`キーとして動作します。タップ後ホールドした場合、`return_or_enter`キーが連続入力されます。
+#### number（英数 長押し）
 
-3. **レイヤー切り替えとリマップ**:
-   - `button16`がホールドされている間（`temp_button16_hold_down`が`1`のとき）、`a`, `b`, `c`キーはそれぞれ`1`, `2`, `3`にリマップされます。`button17`は`8`にリマップされます。
-   - `button17`がホールドされている間（`temp_button17_hold_down`が`1`のとき）、`a`, `b`, `c`キーはそれぞれ`4`, `5`, `6`にリマップされます。`button16`は`7`にリマップされます。
+|   |   |   |   |   |   |   |   |   |   |   |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 6 | 7 | 8 | 9 | 0 |  | / | - | ( | ) | ; |
+| 1 | 2<br><sub>option</sub> | 3<br><sub>control</sub> | 4<br><sub>shift</sub> | 5 |  | * | +<br><sub>shift</sub> | [<br><sub>control</sub> | ]<br><sub>option</sub> | : |
+| · | · | · | · | = |  | , | . | { | } | · |
+
+#### function（右⌘ + 英数 長押し）
+
+|   |   |   |   |   |   |   |   |   |   |   |
+|---|---|---|---|---|---|---|---|---|---|---|
+| f6 | f7 | f8 | f9 | `f10` |  | `display_brightness_decrement` | `display_brightness_increment` | `mute` | `volume_decrement` | `volume_increment` |
+| f1 | f2<br><sub>option</sub> | f3<br><sub>control</sub> | f4<br><sub>shift</sub> | f5 |  | · | · | · | · | · |
+| · | · | · | · | · |  | · | · | · | · | · |
 
 
-#### パラメータ:
-- **`set_variable`**: 特定の変数を設定することで、キーの状態を管理し、条件付きアクションを実行します。これにより、ホールドされている間だけ特定のレイヤーが有効になります。
-- **`conditions`**: 変数の状態に基づいて、特定のアクションが実行されるかどうかを決定します。これにより、特定のボタンがホールドされているときにのみ動作が変更されるようになります。
-- **`to_delayed_action`**: ホールドがキャンセルされた場合や、指定された時間後に発動するアクションを設定します。
+## 微調整する
 
----
+必要なのは macOS 標準の `python3` だけです。
 
-### 4. [Templates-Combo_byLeo.json]
-#### 概要:
-このコードは、特定のキーを同時に押すことで、入力モードを切り替える設定を実装しています。
-この設定は、`X + C`キーの同時押しで英字入力（`Eisuu`）に切り替え、`,`と`.`キーの同時押しでかな入力（`Kana`）に切り替えるためのコンボキー機能を提供します。
+```sh
+git clone https://github.com/Leo-keeb/Karabiner-Elements-Advanced-Settings.git
+cd Karabiner-Elements-Advanced-Settings
 
-#### 具体的な機能:
-1. **`X + C`の同時押し**:
-   - **コンボアクション**: `X`キーと`C`キーを同時に押すと、日本語入力モードから英字入力モード（`Eisuu`）に切り替わります。
-   - **オプショナルモディファイア**: どのモディファイアキー（Shift, Controlなど）が押されていても、このコンボは機能します。
+# 1. configs/macbook_jis_split34.py を編集する
 
-2. **`,`と`.`の同時押し**:
-   - **コンボアクション**: `,`キーと`.`キーを同時に押すと、英字入力モードからかな入力モード（`Kana`）に切り替わります。
-   - **オプショナルモディファイア**: このコンボも、モディファイアキーの影響を受けずに動作します。
+# 2a. インポート用のJSONを作り直す
+python3 build.py configs/macbook_jis_split34.py --export dist/macbook_jis_split34.json
 
-#### パラメータ:
-- **`simultaneous`**: 2つのキーを同時に押したときにアクションを発動するための設定です。この設定により、`X + C`や`,`と`.`などの特定のコンビネーションで特定のアクションがトリガーされます。
-- **`modifiers.optional`**: モディファイアキーが押されている場合でも、コンボが機能するように設定されています。これにより、他のキーと組み合わせても動作が妨げられません。
+# 2b. または karabiner.json のプロファイルに直接反映する（反映前に automatic_backups/ にバックアップを作成）
+python3 build.py configs/macbook_jis_split34.py --apply ~/.config/karabiner/karabiner.json --profile Split34
+
+# レイヤー表（Markdown）を表示する
+python3 build.py configs/macbook_jis_split34.py --layers-md
+```
+
+`--apply` は指定したプロファイルの Complex Modifications を生成結果で**置き換えます**。他のプロファイルはそのままです。
+
+### よく調整する項目
+
+| 設定 | 意味 | 初期値 |
+|---|---|---|
+| `TAPPING_TERM_MS` | 長押しと判定するまでの時間（ms）。短いと修飾キー・レイヤーが出やすく、長いと誤爆しにくい | 150 |
+| `HOME_ROW_MODS_TERM_MS` | Home Row Mods のキーごとの判定時間。例: `{"f": 100, "j": 100}` | なし |
+| `DOUBLE_TAP_MS` | 親指キーをタップしてから、長押しでリピートさせられる猶予（ms） | 200 |
+| `PHYSICAL_KEYS` | 物理キー → 論理キーの入れ替え（配列） | 右手を2列右へ |
+| `LAYERS` | 各レイヤーで出すキー | |
+| `HOME_ROW_MODS` | 長押しで修飾キーになるキー | S D F / J K L |
+| `COMBOS` | 同時押し | S+D, K+L |
+
+レイヤーの値は `"?"` のような文字（US配列として出力）、`"page_up"` のようなキー名、`"cmd+["` のような修飾キー付き、`"media:volume_increment"` のような音量・再生キーで書けます。詳しくは [`karabiner_gen/keys.py`](karabiner_gen/keys.py) を見てください。
+
+### 自分用の設定を分ける
+
+公開版を読み込んで、違うところだけ上書きする設定ファイルを別の場所に置けます。`my_config.py` は `.gitignore` に入っています。
+
+```python
+# ~/.config/karabiner/my_config.py
+from macbook_jis_split34 import *
+
+PROFILE = "Default profile"
+HOME_ROW_MODS_TERM_MS = {"f": 100, "j": 100}
+PHYSICAL_KEYS = dict(PHYSICAL_KEYS, backslash="return_or_enter", return_or_enter="hyphen")
+```
+
+```sh
+python3 build.py ~/.config/karabiner/my_config.py --apply ~/.config/karabiner/karabiner.json
+```
+
+## ファイル構成
+
+| パス | 内容 |
+|---|---|
+| `configs/macbook_jis_split34.py` | 設定ファイル（ここを編集する） |
+| `dist/macbook_jis_split34.json` | インポート用に生成したJSON |
+| `build.py` | 生成スクリプト |
+| `karabiner_gen/` | 生成処理の本体 |
+| `templates/` | Home Row Mods / TapHold / Combo の単体テンプレート（[説明](templates/README.md)） |

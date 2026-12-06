@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+# 個人用の設定は公開しない
+configs/personal*.py
+my_config.py
