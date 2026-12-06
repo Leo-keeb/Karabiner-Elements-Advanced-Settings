@@ -48,6 +48,8 @@ LAYER_KEYS = [
     {"key": "right_command", "label": "右⌘", "tap": "spacebar", "layer": "symbol"},
     {"key": "japanese_eisuu", "label": "英数", "tap": "delete_or_backspace", "layer": "number"},
 ]
+# 配列図 (--kle) での親指の段の並び: (物理キー, 幅)
+DIAGRAM_THUMBS = [("japanese_eisuu", 1.25), ("spacebar", 3.5), ("japanese_kana", 1.25), ("right_command", 1.25)]
 # 両方の親指キーを長押ししたときのレイヤー
 TRI_LAYER = "function"
 
@@ -63,19 +65,23 @@ LAYERS = {
         "z": "escape", "c": "^", "v": "|", "b": "\\",
         "n": "&", "m": "media:rewind", "comma": "media:play_or_pause", "period": "media:fast_forward",
     },
+    # 数字は左手にテンキーの並び (W E R / S D F / X C V = 7 8 9 / 4 5 6 / 1 2 3)
+    # 計算記号は頭文字: Q=/ (Quotient), T=* (Times), A=+ (Add), Z=0 (Zero)
     "number": {
-        "q": "6", "w": "7", "e": "8", "r": "9", "t": "0",
-        "y": "/", "u": "-", "i": "(", "o": ")", "p": ";",
-        "a": "1", "s": "2", "d": "3", "f": "4", "g": "5",
-        "h": "*", "j": "+", "k": "[", "l": "]", "hyphen": ":",
-        "b": "=",
+        "q": "/", "w": "7", "e": "8", "r": "9", "t": "*",
+        "a": "+", "s": "4", "d": "5", "f": "6", "g": "-",
+        "z": "0", "x": "1", "c": "2", "v": "3", "b": "=",
+        "i": "(", "o": ")", "p": ";",
+        "k": "[", "l": "]", "hyphen": ":",
         "n": ",", "m": ".", "comma": "{", "period": "}",
     },
+    # ファンクションキーも数字レイヤーと同じ位置 (F1-F9)、F10 は 0 の位置、F11/F12 は右端の列
     "function": {
-        "q": "f6", "w": "f7", "e": "f8", "r": "f9", "t": "f10",
+        "w": "f7", "e": "f8", "r": "f9",
+        "s": "f4", "d": "f5", "f": "f6", "g": "f11",
+        "z": "f10", "x": "f1", "c": "f2", "v": "f3", "b": "f12",
         "y": "media:display_brightness_decrement", "u": "media:display_brightness_increment",
         "i": "media:mute", "o": "media:volume_decrement", "p": "media:volume_increment",
-        "a": "f1", "s": "f2", "d": "f3", "f": "f4", "g": "f5",
     },
 }
 

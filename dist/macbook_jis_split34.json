@@ -1434,7 +1434,7 @@
           },
           "to": [
             {
-              "key_code": "6"
+              "key_code": "slash"
             }
           ],
           "conditions": [
@@ -1546,6 +1546,234 @@
           },
           "to": [
             {
+              "key_code": "8",
+              "modifiers": [
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "right_command_hold_down",
+              "value": 0
+            },
+            {
+              "type": "variable_if",
+              "name": "japanese_eisuu_hold_down",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "a",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "equal_sign",
+              "modifiers": [
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "right_command_hold_down",
+              "value": 0
+            },
+            {
+              "type": "variable_if",
+              "name": "japanese_eisuu_hold_down",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "s",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "right_command_hold_down",
+              "value": 0
+            },
+            {
+              "type": "variable_if",
+              "name": "japanese_eisuu_hold_down",
+              "value": 1
+            }
+          ],
+          "parameters": {
+            "basic.to_if_alone_timeout_milliseconds": 150,
+            "basic.to_if_held_down_threshold_milliseconds": 150
+          },
+          "to_if_alone": [
+            {
+              "key_code": "4",
+              "halt": true
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "key_code": "left_option",
+              "halt": true
+            }
+          ],
+          "to_delayed_action": {
+            "to_if_canceled": [
+              {
+                "key_code": "4"
+              }
+            ]
+          }
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "d",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "right_command_hold_down",
+              "value": 0
+            },
+            {
+              "type": "variable_if",
+              "name": "japanese_eisuu_hold_down",
+              "value": 1
+            }
+          ],
+          "parameters": {
+            "basic.to_if_alone_timeout_milliseconds": 150,
+            "basic.to_if_held_down_threshold_milliseconds": 150
+          },
+          "to_if_alone": [
+            {
+              "key_code": "5",
+              "halt": true
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "key_code": "left_control",
+              "halt": true
+            }
+          ],
+          "to_delayed_action": {
+            "to_if_canceled": [
+              {
+                "key_code": "5"
+              }
+            ]
+          }
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "right_command_hold_down",
+              "value": 0
+            },
+            {
+              "type": "variable_if",
+              "name": "japanese_eisuu_hold_down",
+              "value": 1
+            }
+          ],
+          "parameters": {
+            "basic.to_if_alone_timeout_milliseconds": 150,
+            "basic.to_if_held_down_threshold_milliseconds": 150
+          },
+          "to_if_alone": [
+            {
+              "key_code": "6",
+              "halt": true
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "key_code": "left_shift",
+              "halt": true
+            }
+          ],
+          "to_delayed_action": {
+            "to_if_canceled": [
+              {
+                "key_code": "6"
+              }
+            ]
+          }
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "g",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "hyphen"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "right_command_hold_down",
+              "value": 0
+            },
+            {
+              "type": "variable_if",
+              "name": "japanese_eisuu_hold_down",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "z",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
               "key_code": "0"
             }
           ],
@@ -1565,7 +1793,7 @@
         {
           "type": "basic",
           "from": {
-            "key_code": "i",
+            "key_code": "x",
             "modifiers": {
               "optional": [
                 "any"
@@ -1574,7 +1802,7 @@
           },
           "to": [
             {
-              "key_code": "slash"
+              "key_code": "1"
             }
           ],
           "conditions": [
@@ -1593,7 +1821,7 @@
         {
           "type": "basic",
           "from": {
-            "key_code": "o",
+            "key_code": "c",
             "modifiers": {
               "optional": [
                 "any"
@@ -1602,7 +1830,63 @@
           },
           "to": [
             {
-              "key_code": "hyphen"
+              "key_code": "2"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "right_command_hold_down",
+              "value": 0
+            },
+            {
+              "type": "variable_if",
+              "name": "japanese_eisuu_hold_down",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "v",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "3"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "right_command_hold_down",
+              "value": 0
+            },
+            {
+              "type": "variable_if",
+              "name": "japanese_eisuu_hold_down",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "b",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "equal_sign"
             }
           ],
           "conditions": [
@@ -1707,283 +1991,6 @@
               "value": 1
             }
           ]
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "a",
-            "modifiers": {
-              "optional": [
-                "any"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "1"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "variable_if",
-              "name": "right_command_hold_down",
-              "value": 0
-            },
-            {
-              "type": "variable_if",
-              "name": "japanese_eisuu_hold_down",
-              "value": 1
-            }
-          ]
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "s",
-            "modifiers": {
-              "optional": [
-                "any"
-              ]
-            }
-          },
-          "conditions": [
-            {
-              "type": "variable_if",
-              "name": "right_command_hold_down",
-              "value": 0
-            },
-            {
-              "type": "variable_if",
-              "name": "japanese_eisuu_hold_down",
-              "value": 1
-            }
-          ],
-          "parameters": {
-            "basic.to_if_alone_timeout_milliseconds": 150,
-            "basic.to_if_held_down_threshold_milliseconds": 150
-          },
-          "to_if_alone": [
-            {
-              "key_code": "2",
-              "halt": true
-            }
-          ],
-          "to_if_held_down": [
-            {
-              "key_code": "left_option",
-              "halt": true
-            }
-          ],
-          "to_delayed_action": {
-            "to_if_canceled": [
-              {
-                "key_code": "2"
-              }
-            ]
-          }
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "d",
-            "modifiers": {
-              "optional": [
-                "any"
-              ]
-            }
-          },
-          "conditions": [
-            {
-              "type": "variable_if",
-              "name": "right_command_hold_down",
-              "value": 0
-            },
-            {
-              "type": "variable_if",
-              "name": "japanese_eisuu_hold_down",
-              "value": 1
-            }
-          ],
-          "parameters": {
-            "basic.to_if_alone_timeout_milliseconds": 150,
-            "basic.to_if_held_down_threshold_milliseconds": 150
-          },
-          "to_if_alone": [
-            {
-              "key_code": "3",
-              "halt": true
-            }
-          ],
-          "to_if_held_down": [
-            {
-              "key_code": "left_control",
-              "halt": true
-            }
-          ],
-          "to_delayed_action": {
-            "to_if_canceled": [
-              {
-                "key_code": "3"
-              }
-            ]
-          }
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "f",
-            "modifiers": {
-              "optional": [
-                "any"
-              ]
-            }
-          },
-          "conditions": [
-            {
-              "type": "variable_if",
-              "name": "right_command_hold_down",
-              "value": 0
-            },
-            {
-              "type": "variable_if",
-              "name": "japanese_eisuu_hold_down",
-              "value": 1
-            }
-          ],
-          "parameters": {
-            "basic.to_if_alone_timeout_milliseconds": 150,
-            "basic.to_if_held_down_threshold_milliseconds": 150
-          },
-          "to_if_alone": [
-            {
-              "key_code": "4",
-              "halt": true
-            }
-          ],
-          "to_if_held_down": [
-            {
-              "key_code": "left_shift",
-              "halt": true
-            }
-          ],
-          "to_delayed_action": {
-            "to_if_canceled": [
-              {
-                "key_code": "4"
-              }
-            ]
-          }
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "g",
-            "modifiers": {
-              "optional": [
-                "any"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "5"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "variable_if",
-              "name": "right_command_hold_down",
-              "value": 0
-            },
-            {
-              "type": "variable_if",
-              "name": "japanese_eisuu_hold_down",
-              "value": 1
-            }
-          ]
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "k",
-            "modifiers": {
-              "optional": [
-                "any"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "8",
-              "modifiers": [
-                "left_shift"
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "variable_if",
-              "name": "right_command_hold_down",
-              "value": 0
-            },
-            {
-              "type": "variable_if",
-              "name": "japanese_eisuu_hold_down",
-              "value": 1
-            }
-          ]
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "l",
-            "modifiers": {
-              "optional": [
-                "any"
-              ]
-            }
-          },
-          "conditions": [
-            {
-              "type": "variable_if",
-              "name": "right_command_hold_down",
-              "value": 0
-            },
-            {
-              "type": "variable_if",
-              "name": "japanese_eisuu_hold_down",
-              "value": 1
-            }
-          ],
-          "parameters": {
-            "basic.to_if_alone_timeout_milliseconds": 150,
-            "basic.to_if_held_down_threshold_milliseconds": 150
-          },
-          "to_if_alone": [
-            {
-              "key_code": "equal_sign",
-              "modifiers": [
-                "left_shift"
-              ],
-              "halt": true
-            }
-          ],
-          "to_if_held_down": [
-            {
-              "key_code": "right_shift",
-              "halt": true
-            }
-          ],
-          "to_delayed_action": {
-            "to_if_canceled": [
-              {
-                "key_code": "equal_sign",
-                "modifiers": [
-                  "left_shift"
-                ]
-              }
-            ]
-          }
         },
         {
           "type": "basic",
@@ -2093,34 +2100,6 @@
               "modifiers": [
                 "left_shift"
               ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "variable_if",
-              "name": "right_command_hold_down",
-              "value": 0
-            },
-            {
-              "type": "variable_if",
-              "name": "japanese_eisuu_hold_down",
-              "value": 1
-            }
-          ]
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "b",
-            "modifiers": {
-              "optional": [
-                "any"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "equal_sign"
             }
           ],
           "conditions": [
@@ -2257,34 +2236,6 @@
         {
           "type": "basic",
           "from": {
-            "key_code": "q",
-            "modifiers": {
-              "optional": [
-                "any"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "f6"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "variable_if",
-              "name": "right_command_hold_down",
-              "value": 1
-            },
-            {
-              "type": "variable_if",
-              "name": "japanese_eisuu_hold_down",
-              "value": 1
-            }
-          ]
-        },
-        {
-          "type": "basic",
-          "from": {
             "key_code": "w",
             "modifiers": {
               "optional": [
@@ -2369,7 +2320,173 @@
         {
           "type": "basic",
           "from": {
-            "key_code": "t",
+            "key_code": "s",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "right_command_hold_down",
+              "value": 1
+            },
+            {
+              "type": "variable_if",
+              "name": "japanese_eisuu_hold_down",
+              "value": 1
+            }
+          ],
+          "parameters": {
+            "basic.to_if_alone_timeout_milliseconds": 150,
+            "basic.to_if_held_down_threshold_milliseconds": 150
+          },
+          "to_if_alone": [
+            {
+              "key_code": "f4",
+              "halt": true
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "key_code": "left_option",
+              "halt": true
+            }
+          ],
+          "to_delayed_action": {
+            "to_if_canceled": [
+              {
+                "key_code": "f4"
+              }
+            ]
+          }
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "d",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "right_command_hold_down",
+              "value": 1
+            },
+            {
+              "type": "variable_if",
+              "name": "japanese_eisuu_hold_down",
+              "value": 1
+            }
+          ],
+          "parameters": {
+            "basic.to_if_alone_timeout_milliseconds": 150,
+            "basic.to_if_held_down_threshold_milliseconds": 150
+          },
+          "to_if_alone": [
+            {
+              "key_code": "f5",
+              "halt": true
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "key_code": "left_control",
+              "halt": true
+            }
+          ],
+          "to_delayed_action": {
+            "to_if_canceled": [
+              {
+                "key_code": "f5"
+              }
+            ]
+          }
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "right_command_hold_down",
+              "value": 1
+            },
+            {
+              "type": "variable_if",
+              "name": "japanese_eisuu_hold_down",
+              "value": 1
+            }
+          ],
+          "parameters": {
+            "basic.to_if_alone_timeout_milliseconds": 150,
+            "basic.to_if_held_down_threshold_milliseconds": 150
+          },
+          "to_if_alone": [
+            {
+              "key_code": "f6",
+              "halt": true
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "key_code": "left_shift",
+              "halt": true
+            }
+          ],
+          "to_delayed_action": {
+            "to_if_canceled": [
+              {
+                "key_code": "f6"
+              }
+            ]
+          }
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "g",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f11"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "right_command_hold_down",
+              "value": 1
+            },
+            {
+              "type": "variable_if",
+              "name": "japanese_eisuu_hold_down",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "z",
             "modifiers": {
               "optional": [
                 "any"
@@ -2379,6 +2496,118 @@
           "to": [
             {
               "key_code": "f10"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "right_command_hold_down",
+              "value": 1
+            },
+            {
+              "type": "variable_if",
+              "name": "japanese_eisuu_hold_down",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "x",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f1"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "right_command_hold_down",
+              "value": 1
+            },
+            {
+              "type": "variable_if",
+              "name": "japanese_eisuu_hold_down",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "c",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f2"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "right_command_hold_down",
+              "value": 1
+            },
+            {
+              "type": "variable_if",
+              "name": "japanese_eisuu_hold_down",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "v",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f3"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "right_command_hold_down",
+              "value": 1
+            },
+            {
+              "type": "variable_if",
+              "name": "japanese_eisuu_hold_down",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "b",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "f12"
             }
           ],
           "conditions": [
@@ -2519,200 +2748,6 @@
           "to": [
             {
               "consumer_key_code": "volume_increment"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "variable_if",
-              "name": "right_command_hold_down",
-              "value": 1
-            },
-            {
-              "type": "variable_if",
-              "name": "japanese_eisuu_hold_down",
-              "value": 1
-            }
-          ]
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "a",
-            "modifiers": {
-              "optional": [
-                "any"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "f1"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "variable_if",
-              "name": "right_command_hold_down",
-              "value": 1
-            },
-            {
-              "type": "variable_if",
-              "name": "japanese_eisuu_hold_down",
-              "value": 1
-            }
-          ]
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "s",
-            "modifiers": {
-              "optional": [
-                "any"
-              ]
-            }
-          },
-          "conditions": [
-            {
-              "type": "variable_if",
-              "name": "right_command_hold_down",
-              "value": 1
-            },
-            {
-              "type": "variable_if",
-              "name": "japanese_eisuu_hold_down",
-              "value": 1
-            }
-          ],
-          "parameters": {
-            "basic.to_if_alone_timeout_milliseconds": 150,
-            "basic.to_if_held_down_threshold_milliseconds": 150
-          },
-          "to_if_alone": [
-            {
-              "key_code": "f2",
-              "halt": true
-            }
-          ],
-          "to_if_held_down": [
-            {
-              "key_code": "left_option",
-              "halt": true
-            }
-          ],
-          "to_delayed_action": {
-            "to_if_canceled": [
-              {
-                "key_code": "f2"
-              }
-            ]
-          }
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "d",
-            "modifiers": {
-              "optional": [
-                "any"
-              ]
-            }
-          },
-          "conditions": [
-            {
-              "type": "variable_if",
-              "name": "right_command_hold_down",
-              "value": 1
-            },
-            {
-              "type": "variable_if",
-              "name": "japanese_eisuu_hold_down",
-              "value": 1
-            }
-          ],
-          "parameters": {
-            "basic.to_if_alone_timeout_milliseconds": 150,
-            "basic.to_if_held_down_threshold_milliseconds": 150
-          },
-          "to_if_alone": [
-            {
-              "key_code": "f3",
-              "halt": true
-            }
-          ],
-          "to_if_held_down": [
-            {
-              "key_code": "left_control",
-              "halt": true
-            }
-          ],
-          "to_delayed_action": {
-            "to_if_canceled": [
-              {
-                "key_code": "f3"
-              }
-            ]
-          }
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "f",
-            "modifiers": {
-              "optional": [
-                "any"
-              ]
-            }
-          },
-          "conditions": [
-            {
-              "type": "variable_if",
-              "name": "right_command_hold_down",
-              "value": 1
-            },
-            {
-              "type": "variable_if",
-              "name": "japanese_eisuu_hold_down",
-              "value": 1
-            }
-          ],
-          "parameters": {
-            "basic.to_if_alone_timeout_milliseconds": 150,
-            "basic.to_if_held_down_threshold_milliseconds": 150
-          },
-          "to_if_alone": [
-            {
-              "key_code": "f4",
-              "halt": true
-            }
-          ],
-          "to_if_held_down": [
-            {
-              "key_code": "left_shift",
-              "halt": true
-            }
-          ],
-          "to_delayed_action": {
-            "to_if_canceled": [
-              {
-                "key_code": "f4"
-              }
-            ]
-          }
-        },
-        {
-          "type": "basic",
-          "from": {
-            "key_code": "g",
-            "modifiers": {
-              "optional": [
-                "any"
-              ]
-            }
-          },
-          "to": [
-            {
-              "key_code": "f5"
             }
           ],
           "conditions": [
