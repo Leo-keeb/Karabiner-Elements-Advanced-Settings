@@ -88,14 +88,25 @@ class Builder:
 
     # ---- ルール -----------------------------------------------------------
     def combos(self):
+        """COMBOS = [(["s", "d"], "japanese_eisuu"), ...]
+
+        COMBO_TERM_MS を書くと、同時押しとみなす間隔 (ms) を変えられる (Karabiner の既定は 50)。
+        組ごとに変えたい場合は (keys, to, ms) の3要素で書く。
+        """
+        default_ms = getattr(self.cfg, "COMBO_TERM_MS", None)
         out = []
-        for keys, to in getattr(self.cfg, "COMBOS", []):
-            out.append({
+        for combo in getattr(self.cfg, "COMBOS", []):
+            keys, to = combo[0], combo[1]
+            ms = combo[2] if len(combo) > 2 else default_ms
+            m = {
                 "type": "basic",
                 "from": {"simultaneous": [{"key_code": self.phys(k)} for k in keys],
                          "modifiers": {"optional": ["any"]}},
                 "to": [event(to)],
-            })
+            }
+            if ms is not None:
+                m["parameters"] = {"basic.simultaneous_threshold_milliseconds": ms}
+            out.append(m)
         return out
 
     def trackpad(self):
