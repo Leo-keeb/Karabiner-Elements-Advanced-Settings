@@ -34,6 +34,9 @@ COMBOS = [
     (["s", "d"], "japanese_eisuu"),   # S+D で英数
     (["k", "l"], "japanese_kana"),    # K+L でかな
 ]
+# 同時押しとみなす間隔 (ms)。書かなければ Karabiner の既定 50ms。
+# 組ごとに変える場合は (["s", "d"], "japanese_eisuu", 40) のように3つ目に書く
+# COMBO_TERM_MS = 50
 
 # ---- トラックパッドの右半分に指を置いている間だけ有効なマウス操作 ------------------
 TRACKPAD_KEYS = {
